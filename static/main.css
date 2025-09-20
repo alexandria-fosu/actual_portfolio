@@ -1,0 +1,51 @@
+
+        /* Typing effect animation */
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        /* Blinking cursor effect */
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #9c27b0; } /* Purple cursor */
+        }
+
+        /* Class for the typing animation */
+        .typing-text {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: .15em solid #9c27b0; /* The blinking cursor */
+            animation: typing 2.5s steps(20, end) forwards,
+                       blink-caret .75s step-end infinite;
+            display: inline-block; /* Important for width animation */
+            /* Default text color for typing animation */
+            color: inherit; /* Inherit color from parent or theme */
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeInSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Class for the fade-in animation */
+        .fade-in-text {
+            animation: fadeInSlideUp 1.5s ease-out forwards;
+        }
+
+        /* Adjustments for light mode text and cursor color if needed */
+        body.q-body--light .typing-text {
+            border-color: #5d3f82; /* Lighter purple for cursor in light mode */
+            color: #333333; /* Darker text for light mode */
+        }
+        body.q-body--light .fade-in-text {
+            color: #333333; /* Darker text for light mode */
+        }
+    
